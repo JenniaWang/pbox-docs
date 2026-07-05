@@ -1,0 +1,46 @@
+name: Deploy GitHub Pages
+
+on:
+  # 推送到 master 分支时触发
+  push:
+    branches:
+      - master
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+
+  # 允许手动触发（从 GitHub Actions 页面点击 Run workflow）
+  workflow_dispatch:
+
+# 启用并发部署的取消，避免冗余构建
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+# GitHub Pages 部署所需的最小权限（Pages 必须为 Read+write）
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
