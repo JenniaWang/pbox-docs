@@ -1,12 +1,14 @@
 name: Deploy GitHub Pages
 
 on:
-  # 推送到 master 分支时触发
+  # 推送到 main 分支时触发（pbox-docs 仓库的默认分支）
   push:
     branches:
-      - master
+      - main
     paths:
-      - "docs/**"
+      - "**/*.html"
+      - "**/*.css"
+      - "**/*.svg"
       - ".github/workflows/pages.yml"
 
   # 允许手动触发（从 GitHub Actions 页面点击 Run workflow）
